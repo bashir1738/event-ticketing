@@ -98,10 +98,12 @@ contract EventTicketNFT is IERC721 {
     function getApproved(uint256 tokenId) external view override onlyExistingToken(tokenId) returns (address) {
         return tokenApprovals[tokenId];
     }
+    
     function setApprovalForAll(address operator, bool approved) external override{
         operatorApprovals[msg.sender][operator] = approved;
         emit ApprovalForAll(msg.sender, operator, approved);
     }
+
     function isApprovedForAll(address owner, address operator) external view override returns (bool) {
         return operatorApprovals[owner][operator];
     }
@@ -112,9 +114,11 @@ contract EventTicketNFT is IERC721 {
         require(_isApprovedOrOwner(msg.sender, tokenId), "Not approved");
         _transfer(from, to, tokenId);
     }
+    
     function safeTransferFrom(address from, address to, uint256 tokenId) external override{
         safeTransferFrom(from, to, tokenId, "");
     }
+
     function safeTransferFrom(address from, address to, uint256 tokenId, bytes memory data) public override {
         transferFrom(from, to, tokenId);
         require(_checkOnERC721Received(from, to, tokenId, data), "Receiver rejected NFT");
